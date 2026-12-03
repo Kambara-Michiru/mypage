@@ -625,6 +625,12 @@ a[data-placeholder] { opacity: .72; }
   transition: border-color .25s, transform .25s;
 }
 a.link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+/* LFDA の制作工程：本文として読ませる */
+.process { margin-top: var(--s6); padding-top: var(--s5); border-top: 1px dashed var(--line); max-width: var(--readw); }
+.process p { margin: 0 0 var(--s3); }
+.process-shot { margin: var(--s4) 0 0; }
+.process-shot .photo-frame img { width: 100%; height: auto; aspect-ratio: auto; }
+
 .lc-label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent-deep); }
 .lc-title { font-weight: 500; }
 .lc-arrow { position: absolute; top: var(--s4); right: var(--s4); color: var(--ink-soft); }
