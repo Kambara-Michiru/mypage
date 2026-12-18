@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!--#head KaiRAプロジェクト||KaiRA projects ## 京都大学人工知能研究会で作ったAI。シラバス検索、時間割作成、3Dの強化学習。-->
+</head>
+<body>
+  <!--#header work-->
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <a class="back" href="../">← [[作ったもの||Work]]</a>
+        <h1>[[KaiRAプロジェクト||KaiRA projects]]</h1>
+        <p class="lead">[[京都大学人工知能研究会（KaiRA）で、3年続けて学園祭に出したAIの記録です。||AI projects shown at the university festival three years running, with the Kyoto University AI Research Association (KaiRA).]]</p>
+        <ul class="years"><li><b>2024</b><span>[[探す||Search]]</span><small>RAG</small></li><li><b>2025</b><span>[[考えて組む||Plan]]</span><small>Agentic AI</small></li><li><b>2026</b><span>[[動きを学ぶ||Learn to move]]</span><small>[[強化学習||Reinforcement learning]]</small></li></ul>
+      </div>
+    </section>
+    <section class="section glow cool">
+      <div class="container">
+        <article class="piece reveal" id="rag">
+          <div><div class="flow"><div class="before"><small>[[これまで||Before]]</small>[[キーワードの一致で検索||Search by matching keywords]]</div><i aria-hidden="true">↓</i><div class="last"><small>[[シラバスRAG||Syllabus RAG]]</small>[[抽象的な言葉でも検索できる||Search with abstract questions, too]]<small>[[「環境問題について学べる授業を探しています。」||“I’m looking for classes where I can learn about environmental issues.”]]</small></div><i aria-hidden="true">↓</i><div>[[見つけたシラバスを要約||Summarize the syllabi it finds]]</div></div></div>
+          <div class="stack">
+            <p class="small soft">[[2024年11月・学園祭||November 2024, university festival]]</p>
+            <h2>[[シラバスRAG検索システム||Syllabus search with RAG]]</h2>
+            <p>[[大学のシラバスを検索して、要約するシステム。はじめてのAIシステム開発でした。||A system that searches and summarizes course syllabi. It was my first AI system.]]</p>
+            <p class="role"><b>[[担当||Role]]</b>[[レトリーバーの実験・実装、会誌の技術記事||Retriever experiments and implementation, technical article for the journal]]</p>
+            <ul class="chips"><li>RAG</li><li>Retriever</li><li>[[技術記事執筆||Technical writing]]</li></ul>
+            <p class="row"><a class="out" href="https://kyoto-kaira.github.io/assets/docs/NF_2024.pdf" ext="1">[[会誌2024（KaiRA公式、PDF）||Journal 2024 (KaiRA, PDF, Japanese)]] ↗</a></p>
+          </div>
+        </article>
+        <article class="piece reveal" id="agentic">
+          <div><div class="flow"><div>[[履修の希望・空きコマ・履修要件||Interests, free slots, requirements]]</div><i aria-hidden="true">↓</i><div>[[AIが、条件を見ながら組み立てる||AI builds a plan around the constraints]]</div><i aria-hidden="true">↓</i><div class="table" aria-hidden="true"><span class="a"></span><span></span><span class="b"></span><span></span><span class="a"></span><span></span><span></span><span class="a"></span><span class="b"></span><span></span><span class="b"></span><span></span><span class="a"></span><span></span><span></span></div></div></div>
+          <div class="stack">
+            <p class="small soft">[[2025年11月・学園祭||November 2025, university festival]]</p>
+            <h2>[[シラバス Agentic 時間割作成 AI||Agentic timetable AI]]</h2>
+            <p>[[「こんなことを学びたい」というあいまいな希望から、空きコマや履修要件を考えて、学期の時間割を提案します。||From a vague wish like “I’d like to learn about this”, it proposes a full timetable that respects free slots and course requirements.]]</p>
+            <p class="role"><b>[[担当||Role]]</b>[[データ整形、ライブラリの検討、単位の取りやすさを扱うアルゴリズムの検討と改善||Data preparation, library selection, and improving the algorithm that weighs how easy a course is to pass]]</p>
+            <ul class="chips"><li>Agentic AI</li><li>LLM</li><li>[[時間割自動生成||Timetable generation]]</li></ul>
+            <p class="row"><a class="out" href="https://kyoto-kaira.github.io/assets/docs/NF_2025.pdf" ext="1">[[会誌2025（KaiRA公式、PDF）||Journal 2025 (KaiRA, PDF, Japanese)]] ↗</a></p>
+          </div>
+        </article>
+        <article class="piece reveal" id="rl">
+          <div><figure><button type="button" class="photo" data-cap="[[モデリングした3D KaiRAくん||The 3D KaiRA-kun I modeled]]"><img src="/images/kaira-model.webp" alt="[[脳の形をした3D KaiRAくん。後ろに神経のような線と青い球がたなびく||3D KaiRA-kun, shaped like a brain, trailing nerve-like lines and blue spheres]]" width="1280" height="731" loading="lazy" /></button><figcaption>[[モデリングした3D KaiRAくん||The 3D KaiRA-kun I modeled]]</figcaption></figure><figure><button type="button" class="photo" data-cap="[[訓練した仮想のフィールド||The virtual pitch used for training]]"><img src="/images/kaira-field.webp" alt="[[Unityで作った3Dのサッカー場。中央にボール、まわりに2チームのKaiRAくん||A 3D football pitch made in Unity, with the ball in the centre and two teams of KaiRA-kun]]" width="1280" height="641" loading="lazy" /></button><figcaption>[[訓練した仮想のフィールド||The virtual pitch used for training]]</figcaption></figure></div>
+          <div class="stack">
+            <p class="small soft">[[2026年11月・学園祭||November 2026, university festival]]</p>
+            <h2>[[3D KaiRAくんのマルチエージェント強化学習||Multi-agent reinforcement learning with 3D KaiRA-kun]]</h2>
+            <p>[[KaiRA（京都大学人工知能研究会）の学園祭プロジェクト。シミュレーション空間の中で、3D のKaiRAくん（マスコット）を訓練しました。Unity を使ってマルチエージェント強化学習に取り組み、私は Blender などを使ったKaiRAくんの細かい 3D モデリング（デザイン）と、強化学習による難易度別モデルの訓練を担当しました。||A KaiRA (Kyoto University AI Research Association) festival project in which we trained a 3D KaiRA-kun (our mascot) inside a simulated space. Using Unity, we worked on multi-agent reinforcement learning; I was in charge of the detailed 3D modeling and design of KaiRA-kun with tools such as Blender, and of training models at different difficulty levels through reinforcement learning.]]</p>
+            <ul class="chips"><li>Unity</li><li>Blender</li><li>[[強化学習||Reinforcement learning]]</li><li>[[マルチエージェント||Multi-agent]]</li></ul>
+            <p class="row"><a class="out" href="https://kyoto-kaira.github.io/assets/docs/NF_2026.pdf" ext="1">[[会誌2026の3章（KaiRA公式、PDF）||Journal 2026, chapter 3 (KaiRA, PDF, Japanese)]] ↗</a></p>
+          </div>
+        </article>
+        <nav class="pager" aria-label="[[前後の作品||Previous and next]]"><a href="../">← [[作ったもの一覧||All work]]</a><a href="../island/">[[島アプリ||Island app]] →</a></nav>
+      </div>
+    </section>
+  </main>
+  <!--#footer-->
+</body>
+</html>

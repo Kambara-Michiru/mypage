@@ -20,19 +20,17 @@
     rgba(250, 246, 240, .35) 55%,
     rgba(250, 246, 240, 0) 100%);
 }
-/* グラデーションが装飾の役を引き継ぐので、SVG の装飾は隠す */
-.fx .hero-deco { display: none; }
 .fx .hero-marquee { background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); }
 
 /* ---------- ヒーロー：ガラスの「見る」ナビ ---------- */
 .hero-glass {
-  display: inline-flex; margin-top: var(--s5);
-  padding: var(--s2) var(--s3);
+  position: relative; display: inline-flex; margin-top: var(--s5);
+  padding: 6px 14px;
   max-width: 100%;
 }
 .hero-explore.is-glass {
-  margin: 0; padding: 0; border-top: 0;
-  gap: var(--s1) var(--s2);
+  margin: 0; padding: 0;
+  background: none; box-shadow: none;
 }
 .hero-explore.is-glass a {
   background: transparent; border-color: transparent;
@@ -84,16 +82,16 @@
 .hero-robot canvas { opacity: 0; animation: lightIn 1s ease .4s forwards; }
 /* スマホ：見出しの上の右側に小さく */
 @media (max-width: 760px) {
-  .fx .hero.robot-top { padding-top: calc(clamp(var(--s6), 11vh, 140px) + 150px); }
+  .fx .hero.robot-top { padding-top: 210px; }
 }
-.fx .hero.robot-top .hero-robot {
+.fx .hero.robot-top .hero-robot:not(.docked) {
   top: 8px; right: 4px; left: auto;
   width: min(56vw, 240px); height: 230px;
 }
 
 /* ---------- ずっとそばにいるロボット（ヒーローを離れたら右下へ） ---------- */
 /* 素材は「ガラス」：応えてくれる存在なので、すりガラスの台に乗せる */
-.fx .hero .hero-robot.docked {
+.fx .hero-robot.docked {
   position: fixed; z-index: 80;
   left: auto; top: auto;
   right: calc(16px + env(safe-area-inset-right, 0px));
@@ -116,10 +114,16 @@
   to   { opacity: 1; transform: none; }
 }
 @media (max-width: 760px) {
-  .fx .hero .hero-robot.docked { width: 76px; height: 86px; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .fx .hero-robot.docked { width: 76px; height: 86px; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-robot canvas { animation: none; opacity: 1; }
   .hero-robot.docked { animation: none; transition: none; }
 }
+
+/* PCで作品を見ている間は、左の一覧の下 */
+.fx .hero-robot.docked.beside { right: auto; bottom: auto; }
+/* 404では、ページの主役 */
+.lost-robot .hero-robot { position: absolute; inset: 0; }
+.still .fx .hero-light canvas, .still .hero-robot canvas, .still.fx canvas { opacity: 1; }

@@ -1,0 +1,9 @@
+// 書体は自分のサイトから配る（見た人の情報をGoogleに渡さない）
+// 先に文章を見せ、届いたら差し替える
+import '@fontsource/noto-serif-jp/600.css'
+import '@fontsource/zen-kaku-gothic-new/400.css'
+import '@fontsource/zen-kaku-gothic-new/700.css'
+import '@fontsource/source-serif-4/latin-400.css'
+import '@fontsource/source-serif-4/latin-600.css'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-600.css'
