@@ -1,5 +1,4 @@
-// 既存の静的ページ（index.html / styles.css / script.js）はそのまま。
-// ここでは WebGL のエフェクトだけを「島」として後から差し込む。
+// ページはHTMLだけで読める。ここでは WebGL のエフェクトだけを「島」として後から差し込む。
 // WebGL が使えない環境では何もせず、元のページがそのまま表示される。
 import { createRoot } from 'react-dom/client'
 import { lazy, Suspense, type ComponentType } from 'react'
@@ -7,7 +6,7 @@ import './effects.css'
 import type { Progress } from './VisionScene'
 import type { RobotBus, Emote } from './HeroRobot'
 
-const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const still = document.documentElement.classList.contains('still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function webglOK() {
   try {
@@ -86,17 +85,17 @@ function robot() {
   const title = hero?.querySelector<HTMLElement>('.hero-title')
   const lead = hero?.querySelector<HTMLElement>('.hero-lead')
   const marquee = hero?.querySelector<HTMLElement>('.hero-marquee')
-  if (!hero || !title || !lead) return
+  const lost = document.querySelector<HTMLElement>('.lost-robot') // 404では、ページの主役
 
   const box = document.createElement('div')
   box.className = 'hero-robot'
   box.setAttribute('aria-hidden', 'true')
-  hero.append(box)
+  ;(lost ?? hero ?? document.body).append(box)
 
   // 置き場所：PCは「見出しの下・本文の右」の空き、スマホは見出しの上。
   // ヒーローを離れたら右下に小さく移る（docked）。
   const place = () => {
-    if (box.classList.contains('docked')) return
+    if (!hero || !title || !lead || box.classList.contains('docked')) return
     const h = hero.getBoundingClientRect()
     const t = title.getBoundingClientRect()
     const l = lead.getBoundingClientRect()
@@ -121,7 +120,7 @@ function robot() {
   }
   place()
   setTimeout(place, 1200) // 見出しのフェードイン後に測り直す
-  new ResizeObserver(place).observe(hero)
+  if (hero) new ResizeObserver(place).observe(hero)
   window.addEventListener('resize', place)
 
   const bus: RobotBus = {
@@ -136,6 +135,7 @@ function robot() {
     },
   }
 
+  let sit = () => {} // PCで作品を見ている間の席（下で決める）
   // ヒーローを離れたら右下へ、戻ったらヒーローへ（行き来がちらつかないよう幅を持たせる）
   const dock = (on: boolean) => {
     if (on === bus.docked) return
@@ -144,18 +144,38 @@ function robot() {
       box.removeAttribute('style')
       box.classList.add('docked')
     } else {
-      box.classList.remove('docked', 'watching', 'is-scrolling')
+      box.classList.remove('docked', 'beside', 'watching', 'is-scrolling')
       bus.watching = false
       place()
     }
+    sit()
   }
-  new IntersectionObserver(
-    ([e]) => {
-      if (e.intersectionRatio < 0.3) dock(true)
-      else if (e.intersectionRatio > 0.45) dock(false)
-    },
-    { threshold: [0, 0.15, 0.3, 0.45, 0.6, 1] },
-  ).observe(hero)
+  if (hero) {
+    new IntersectionObserver(
+      ([e]) => {
+        if (e.intersectionRatio < 0.3) dock(true)
+        else if (e.intersectionRatio > 0.45) dock(false)
+      },
+      { threshold: [0, 0.15, 0.3, 0.45, 0.6, 1] },
+    ).observe(hero)
+  } else if (!lost) dock(true) // ほかのページでは、はじめから右下に
+
+  // PCで作品を見ている間は、左の一覧の下に座る
+  const side = document.querySelector<HTMLElement>('.works-side')
+  const works = document.querySelector<HTMLElement>('.works')
+  if (side && works) {
+    sit = () => {
+      const s = side.getBoundingClientRect()
+      const w = works.getBoundingClientRect()
+      const fits = s.bottom + 190 < Math.min(window.innerHeight, w.bottom) && s.top < window.innerHeight * 0.4
+      const on = bus.docked && window.innerWidth > 1000 && fits
+      box.classList.toggle('beside', on)
+      if (on) Object.assign(box.style, { left: `${s.left}px`, top: `${s.bottom + 24}px` })
+      else if (bus.docked) box.removeAttribute('style')
+    }
+    window.addEventListener('scroll', sit, { passive: true })
+    window.addEventListener('resize', sit)
+  }
 
   // 「これから」の3Dが見えている間は、そちらを向いて静かに見守る（主役をゆずる）
   const stage = () => document.querySelector('#vision .vision-flow')
@@ -163,8 +183,7 @@ function robot() {
     bus.watching = bus.docked && e.isIntersecting
     box.classList.toggle('watching', bus.watching)
   }, { rootMargin: '-25% 0px -25% 0px' })
-  const tryWatch = () => (stage() ? watchIO.observe(stage()!) : setTimeout(tryWatch, 500))
-  tryWatch()
+  if (stage()) watchIO.observe(stage()!)
 
   // 連絡先まで来たら、一度だけ手を振って見送る
   const footer = document.querySelector('.site-footer')
@@ -214,16 +233,19 @@ function robot() {
     { passive: true },
   )
 
-  // 「見る」ナビにふれると、しぐさで応える
-  const gestures: Record<string, Emote> = { '#path': 'Yes', '#work': 'ThumbsUp', '#media': 'Jump', '#writing': 'Wave' }
-  hero.querySelectorAll<HTMLAnchorElement>('.hero-explore a').forEach((a) => {
-    const g = gestures[a.getAttribute('href') ?? '']
+  // メニューの言葉にふれると、しぐさで応える
+  const gestures: Record<string, Emote> = { research: 'Yes', work: 'ThumbsUp', media: 'Jump' }
+  document.querySelectorAll<HTMLAnchorElement>('.nav > a, .nav .has-sub > a').forEach((a) => {
+    const g = gestures[(a.getAttribute('href') ?? '').replace(/[./]/g, '')]
     if (!g) return
     a.addEventListener('mouseenter', () => bus.emote(g))
     a.addEventListener('focus', () => bus.emote(g))
   })
 
-  mount(box, () => import('./HeroRobot'), { bus, still })
+  // ほかのページでは、本文が出そろってから読み込む
+  const load = () => mount(box, () => import('./HeroRobot'), { bus, still })
+  if (hero || lost) load()
+  else setTimeout(load, 900)
 }
 
 function vision() {
