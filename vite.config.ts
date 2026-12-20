@@ -7,7 +7,7 @@ import { resolve, relative, dirname } from 'node:path'
 const SITE = 'https://kambara-michiru.github.io/mypage/'
 const PAGES = [
   'index.html', 'about/index.html', 'about/more/index.html',
-  'work/index.html', 'work/kaira/index.html', 'work/island/index.html', 'work/ai-apps/index.html',
+  'work/index.html', 'work/kaira/index.html', 'work/island/index.html', 'work/ai-apps/index.html', 'work/ml/index.html',
   'research/index.html', 'media/index.html', '404.html',
 ]
 const MENU = [
@@ -19,7 +19,7 @@ const MENU = [
 // 下の段。「#」はそのページの中の見出し、ほかは別のページ
 const SUB: Record<string, string[][]> = {
   about: [['#elements', '私を構成する要素', 'What makes me'], ['#strengths', '強み', 'Strengths'], ['#past', 'これまで', 'So far'], ['more/', 'もっと知る', 'More about me']],
-  work: [['kaira/', 'KaiRAプロジェクト', 'KaiRA projects'], ['island/', '島アプリ', 'Island app'], ['ai-apps/', 'AI組み込みアプリ', 'AI-powered apps']],
+  work: [['kaira/', 'KaiRAプロジェクト', 'KaiRA projects'], ['island/', '島アプリ', 'Island app'], ['ai-apps/', 'AI組み込みアプリ', 'AI-powered apps'], ['ml/', '機械学習で遊ぶ', 'Playing with ML']],
   research: [['#thesis', '卒業研究', 'Bachelor’s thesis'], ['#path', '学修・研究の歩み', 'Academic path'], ['#vision', 'これから', 'What’s next']],
   media: [['#lfda', 'LFDA', 'LFDA'], ['#web', 'Webサイト', 'Website'], ['#zine', 'ZINE', 'ZINE'], ['#skill', 'Agent Skill', 'Agent Skill'], ['#how', '運営のしかた', 'How we work']],
 }

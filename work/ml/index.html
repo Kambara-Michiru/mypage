@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!--#head 機械学習で遊ぶ||Playing with machine learning ## 機械学習で遊ぶ作品。手のポーズで撮れる「あいずカメラ」とそのイベントブース版、食材を地図にした「taste-map」。-->
+</head>
+<body>
+  <!--#header work-->
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <a class="back" href="../">← [[作ったもの||Work]]</a>
+        <h1>[[機械学習で遊ぶ||Playing with machine learning]]</h1>
+      </div>
+    </section>
+    <section class="section glow cool">
+      <div class="container">
+        <article class="piece reveal" id="aizu-camera">
+          <div><button type="button" class="photo" data-cap="[[あいずカメラで撮ったところ。まん中にカメラの映像、まわりに撮った写真がチェキのように散らばっている||Aizu Camera after taking a shot: the camera view in the middle, with photos scattered around like instant prints]]"><img src="/images/aizu-camera.webp" alt="[[あいずカメラで撮ったところ。まん中にカメラの映像、まわりに撮った写真がチェキのように散らばっている||Aizu Camera after taking a shot: the camera view in the middle, with photos scattered around like instant prints]]" width="1280" height="760" loading="lazy" /></button></div>
+          <div class="stack">
+            <p class="small soft">[[2026年12月||December 2026]]</p>
+            <h2>[[あいずカメラ||Aizu Camera]]</h2>
+            <p>[[手のポーズを合図にシャッターが切れる、ブラウザのカメラ。ポーズを一度教えると、同じポーズをしたときに写真が撮れて、チェキのように画面に散らばります。||A browser camera whose shutter is a hand sign. Teach it a pose once, and it takes a photo whenever you make that pose again; the photos scatter across the screen like instant prints.]]</p>
+            <div class="flow"><div>[[手の21点の位置を出す（深層学習）||Find 21 points on each hand (deep learning)]]</div><i aria-hidden="true">↓</i><div>[[教わったポーズと比べる（k近傍法）||Compare with the poses it was taught (k-nearest neighbors)]]</div><i aria-hidden="true">↓</i><div class="last">[[約0.9秒続いたら1回撮る||Shoot once after about 0.9 s]]</div></div>
+            <p>[[映像・写真・教えたポーズは端末の中だけで扱い、サーバーには送りません。||Video, photos and taught poses stay on your device and are never sent to a server.]]</p>
+            <p class="role"><b>[[担当||Role]]</b>[[企画から実装まで||Concept to implementation]]</p>
+            <ul class="chips"><li>MediaPipe Hand Landmarker</li><li>[[k近傍法||k-NN]]</li><li>TypeScript</li><li>Vite</li><li>WebAssembly</li><li>Canvas 2D</li></ul>
+            <p class="row"><a class="out" href="https://kambara-michiru.github.io/aizu-camera/" ext="1">[[あいずカメラをひらく（PC向け）||Open Aizu Camera (for PCs)]] ↗</a><a class="out" href="https://github.com/Kambara-Michiru/aizu-camera" ext="1">[[GitHub||GitHub]] ↗</a></p>
+          </div>
+        </article>
+        <article class="piece reveal" id="aizu-booth">
+          <div><button type="button" class="photo" data-cap="[[あいずカメラ booth で、3コマのフィルムに銀色のハンコを貼る画面||Aizu Camera booth: putting silver stamps on the three-frame film strip]]"><img src="/images/aizu-booth-film.webp" alt="[[あいずカメラ booth で、3コマのフィルムに銀色のハンコを貼る画面||Aizu Camera booth: putting silver stamps on the three-frame film strip]]" width="1280" height="800" loading="lazy" /></button></div>
+          <div class="stack">
+            <p class="small soft">[[2026年12月||December 2026]]</p>
+            <h2>[[あいずカメラ booth||Aizu Camera booth]]</h2>
+            <p>[[あいずカメラを、ポップアップなどのイベントブースに置けるように作り直した版。ポーズを3つ教えて1枚ずつ撮ると、3枚が黒いフィルムのチェキになり、ハンコで飾って、QRでスマホに持ち帰れます。||A rebuild of Aizu Camera for event booths such as pop-ups. Teach it three poses and take one shot per pose; the three shots become a black film strip you can decorate with stamps and take home on your phone with a QR code.]]</p>
+            <div class="flow"><div>[[ポーズを3つ教えて、3コマ撮る||Teach three poses, take three frames]]</div><i aria-hidden="true">↓</i><div>[[フィルムのチェキにして、ハンコで飾る||Turn them into a film strip, add stamps]]</div><i aria-hidden="true">↓</i><div class="last">[[QRで受け取る（写真は1日で消える）||Take it home by QR (deleted after a day)]]</div></div>
+            <p>[[主催者のロゴ・イベント名・日付・チェキの色は、スタッフの設定画面でイベントごとに変えられます。カメラの映像はブースのPCの外に出さず、送るのは「QRで受け取る」を押したときの仕上がった1枚だけです。||Staff can set the organizer’s logo, event name, date and film color for each event. Camera video never leaves the booth PC; only the finished strip is sent, and only when the guest taps “Get it by QR”.]]</p>
+            <p class="role"><b>[[担当||Role]]</b>[[企画、デザイン、実装||Concept, design, implementation]]</p>
+            <ul class="chips"><li>MediaPipe Hand Landmarker</li><li>[[k近傍法||k-NN]]</li><li>TypeScript</li><li>Canvas 2D</li><li>Cloudflare Workers</li><li>Cloudflare R2</li></ul>
+          </div>
+        </article>
+        <article class="piece reveal" id="taste-map">
+          <div><button type="button" class="photo" data-cap="[[味の地図で、抹茶からブルーチーズまでの道を出したところ||The taste map showing a path from matcha to blue cheese]]"><img src="/images/taste-map.webp" alt="[[味の地図で、抹茶からブルーチーズまでの道を出したところ||The taste map showing a path from matcha to blue cheese]]" width="1280" height="800" loading="lazy" /></button></div>
+          <div class="stack">
+            <p class="small soft">[[2026年12月||December 2026]]</p>
+            <h2>[[taste-map（味の地図）||taste-map]]</h2>
+            <p>[[料理の新しいアイデアを、機械学習でクリエイティブに探すための地図。食材どうしの「一緒に使われやすさ」を学習させ、1枚の地図に並べました。「抹茶」から「ブルーチーズ」へのように、2つの食材のあいだを歩いて、途中の食材を見つけられます。||A map for exploring new cooking ideas creatively with machine learning. It learns which ingredients tend to be used together and lays them out on one map. You can walk between two ingredients, say from matcha to blue cheese, and see what lies along the way.]]</p>
+            <p>[[世界のレシピのデータには日本の食材が少ないため、農林水産省「うちの郷土料理」の1,351品を重ねて穴を埋めています。これから自分で作って食べ、その記録を地図に書き足していきます。||World recipe data has few Japanese ingredients, so I filled the gap with 1,351 regional dishes from Japan’s Ministry of Agriculture (MAFF). Next, I will cook and taste the suggestions myself and add my notes back into the map.]]</p>
+            <p class="role"><b>[[担当||Role]]</b>[[企画、データの整備、モデルの学習、地図の画面||Concept, data preparation, model training, map interface]]</p>
+            <ul class="chips"><li>PyTorch</li><li>[[node2vec の考え方||node2vec-style embedding]]</li><li>[[球面補間（SLERP）||SLERP]]</li><li>UMAP</li><li>NPMI</li></ul>
+            <p class="row"><a class="out" href="https://github.com/Kambara-Michiru/taste-map" ext="1">[[GitHub||GitHub]] ↗</a></p>
+          </div>
+        </article>
+        <nav class="pager" aria-label="[[前後の作品||Previous and next]]"><a href="../ai-apps/">← [[AI組み込みアプリ||AI-powered apps]]</a><a href="../../media/">[[学生メディア LFDA||LFDA, student media]] →</a></nav>
+      </div>
+    </section>
+  </main>
+  <!--#footer-->
+</body>
+</html>
