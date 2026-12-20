@@ -284,7 +284,6 @@ html:not(.js) .hero-inner > * { opacity: 1; transform: none; animation: none; }
 .wcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .wcards.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .wcards.n1 { grid-template-columns: 1fr; }
-.wgroup .wcards.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .wcard { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-media); overflow: hidden; text-decoration: none; transition: border-color .2s, box-shadow .3s, transform .3s; }
 .wcard:hover { border-color: var(--accent); box-shadow: var(--shadow-glass); transform: translateY(-3px); }
 .wcard .pic { display: block; aspect-ratio: 8 / 5; overflow: hidden; background: var(--bg-sub); border-bottom: 1px solid var(--line); }
