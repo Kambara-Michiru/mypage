@@ -8,13 +8,14 @@ const SITE = 'https://kambara-michiru.github.io/mypage/'
 const PAGES = [
   'index.html', 'about/index.html', 'about/more/index.html',
   'work/index.html', 'work/kaira/index.html', 'work/island/index.html', 'work/ai-apps/index.html', 'work/ml/index.html',
-  'research/index.html', 'media/index.html', '404.html',
+  'research/index.html', 'media/index.html', 'writing/index.html', '404.html',
 ]
 const MENU = [
   ['about', '自己紹介', 'About'],
   ['work', '作ったもの', 'Work'],
   ['research', '研究', 'Research'],
   ['media', 'メディア', 'Media'],
+  ['writing', '執筆', 'Writing'],
 ] as const
 // 下の段。「#」はそのページの中の見出し、ほかは別のページ
 const SUB: Record<string, string[][]> = {
@@ -22,6 +23,7 @@ const SUB: Record<string, string[][]> = {
   work: [['kaira/', 'KaiRAプロジェクト', 'KaiRA projects'], ['island/', '島アプリ', 'Island app'], ['ai-apps/', 'AI組み込みアプリ', 'AI-powered apps'], ['ml/', '機械学習で遊ぶ', 'Playing with ML']],
   research: [['#thesis', '卒業研究', 'Bachelor’s thesis'], ['#path', '学修・研究の歩み', 'Academic path'], ['#vision', 'これから', 'What’s next']],
   media: [['#lfda', 'LFDA', 'LFDA'], ['#web', 'Webサイト', 'Website'], ['#zine', 'ZINE', 'ZINE'], ['#skill', 'Agent Skill', 'Agent Skill'], ['#how', '運営のしかた', 'How we work']],
+  writing: [['#zine', '3D ZINE', '3D ZINE'], ['#essays', 'エッセイ一覧', 'Essays']],
 }
 
 // 最初の描画の前に、言語と「動きを止める」を反映する。中身を変えるとCSPの許可（ハッシュ）も自動で変わる

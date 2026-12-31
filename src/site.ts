@@ -194,3 +194,265 @@ if (zine) {
 /* ---------- 私を構成する要素 ---------- */
 const graph = $('#graph')
 if (graph) import('./elements').then(({ mountElements }) => mountElements(graph))
+
+/* ---------- Work: Selected Corridor ---------- */
+const corridor = $('#work-corridor')
+const corridorSummary = $('#work-corridor-summary')
+if (corridor && corridorSummary) {
+  const cards = $$<HTMLAnchorElement>('.corridor-card', corridor)
+  const activate = (card: HTMLAnchorElement) => {
+    cards.forEach((c) => c.classList.toggle('is-active', c === card))
+    corridorSummary.innerHTML = card.getAttribute('data-summary') || ''
+  }
+  cards.forEach((c) => {
+    c.addEventListener('mouseenter', () => activate(c))
+    c.addEventListener('focus', () => activate(c))
+  })
+}
+
+/* ---------- 3D ZINE 共通エンジン（Writing & LFDA） ---------- */
+interface ZineFace {
+  cover?: {
+    masthead: string; titleJp: string; topL: string; topR: string
+    features: [string, string][]
+    botL: string; botR: string
+  }
+  img?: { src: string; alt: string }
+  essay?: {
+    headL: string; headR: string; kicker?: string; title: string
+    pull?: string; excerpt: string; noteTag?: string
+    url: string; footL: string; linkLabel: string; orb?: string
+  }
+}
+
+function mount3DZine(opts: {
+  bookId: string
+  statusId: string
+  outId: string
+  prevId: string
+  nextId: string
+  closeId: string
+  sheets: { front: ZineFace; back: ZineFace }[]
+  endFace: ZineFace
+  titleLabel: string
+}) {
+  const bookEl = $(`#${opts.bookId}`)
+  const statusEl = $(`#${opts.statusId}`)
+  const outEl = $(`#${opts.outId}`)
+  const prevBtn = $<HTMLButtonElement>(`#${opts.prevId}`)
+  const nextBtn = $<HTMLButtonElement>(`#${opts.nextId}`)
+  const closeBtn = $<HTMLButtonElement>(`#${opts.closeId}`)
+  if (!bookEl || !statusEl || !outEl || !prevBtn || !nextBtn || !closeBtn) return
+
+  let page = 0
+  const total = opts.sheets.length
+
+  const renderFace = (face: ZineFace, side: 'front' | 'back') => {
+    if (face.cover) {
+      const c = face.cover
+      const feats = c.features.map(([k, v]) => `<span><b>${k}</b><i>${v}</i></span>`).join('')
+      return `<div class="z3d-face z3d-face--${side} z3d-face--cover"><div class="z3d-cover-shell"><div class="z3d-top" style="border:0"><span>${c.topL}</span><span>${c.topR}</span></div><div><div class="z3d-masthead">${c.masthead}</div><p class="z3d-cover-jp">${c.titleJp}</p></div><div class="z3d-cover-features">${feats}</div><div class="z3d-bot" style="border:0"><span>${c.botL}</span><span>${c.botR}</span></div></div></div>`
+    }
+    if (face.img) {
+      return `<div class="z3d-face z3d-face--${side}"><img class="z3d-photo" src="${face.img.src}" alt="${face.img.alt}" loading="lazy" /></div>`
+    }
+    const e = face.essay!
+    const styleOrb = e.orb ? ` style="--z-orb:${e.orb}"` : ''
+    return `<div class="z3d-face z3d-face--${side}"><div class="z3d-pad"${styleOrb}><div class="z3d-top"><span>${e.headL}</span><span>${e.headR}</span></div><div class="z3d-mid">${e.kicker ? `<span class="z3d-kicker">${e.kicker}</span>` : ''}<h4>${e.title}</h4>${e.pull ? `<blockquote class="z3d-pull">${e.pull}</blockquote>` : ''}<p class="z3d-body">${e.excerpt}</p>${e.noteTag ? `<span class="z3d-note-tag">${e.noteTag}</span>` : ''}</div><div class="z3d-bot"><span class="z3d-folio">${e.footL}</span><a href="${e.url}" target="_blank" rel="noopener">${e.linkLabel}</a></div></div></div>`
+  }
+
+  opts.sheets.forEach((s, idx) => {
+    const el = document.createElement('div')
+    el.className = 'zine-3d-sheet'
+    el.dataset.idx = String(idx)
+    el.style.zIndex = String(total - idx)
+    el.innerHTML = renderFace(s.front, 'front') + renderFace(s.back, 'back')
+    el.addEventListener('click', (ev) => {
+      if ((ev.target as Element).closest('a')) return
+      if (idx === page) setPage(page + 1)
+      else if (idx === page - 1) setPage(page - 1)
+    })
+    bookEl.appendChild(el)
+  })
+
+  const endEl = document.createElement('div')
+  endEl.innerHTML = renderFace(opts.endFace, 'front')
+  const endFaceNode = endEl.firstElementChild as HTMLElement
+  endFaceNode.style.zIndex = '0'
+  bookEl.appendChild(endFaceNode)
+
+  function setPage(p: number) {
+    page = Math.max(0, Math.min(total, p))
+    const open = page > 0
+    bookEl!.dataset.state = open ? 'open' : 'closed'
+    $$<HTMLElement>('.zine-3d-sheet', bookEl!).forEach((s) => {
+      const idx = Number(s.dataset.idx)
+      const flipped = idx < page
+      s.classList.toggle('is-flipped', flipped)
+      s.style.zIndex = flipped ? String(idx + 1) : String(total - idx + 1)
+    })
+    outEl!.textContent = `${String(page).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
+    prevBtn!.disabled = page === 0
+    nextBtn!.disabled = page >= total
+    nextBtn!.innerHTML = page === 0
+      ? '<span class="ja" lang="ja">開く →</span><span class="en" lang="en">Open →</span>'
+      : '<span class="ja" lang="ja">次へ →</span><span class="en" lang="en">Next →</span>'
+    closeBtn!.hidden = !open
+    statusEl!.textContent = open
+      ? `${String(page).padStart(2, '0')} — ${opts.titleLabel}`
+      : (isEn() ? 'Click cover to open' : '表紙をクリックして開く')
+  }
+
+  prevBtn.addEventListener('click', () => setPage(page - 1))
+  nextBtn.addEventListener('click', () => setPage(page + 1))
+  closeBtn.addEventListener('click', () => setPage(0))
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') setPage(page + 1)
+    if (e.key === 'ArrowLeft') setPage(page - 1)
+    if (e.key === 'Escape' && page > 0) setPage(0)
+  })
+  setPage(0)
+}
+
+/* ---------- Writing 3D ZINE ---------- */
+if ($('#wz-book')) {
+  mount3DZine({
+    bookId: 'wz-book',
+    statusId: 'wz-status',
+    outId: 'wz-out',
+    prevId: 'wz-prev',
+    nextId: 'wz-next',
+    closeId: 'wz-close',
+    titleLabel: '思考の備忘録',
+    sheets: [
+      {
+        front: {
+          cover: {
+            masthead: '思考の備忘録',
+            titleJp: 'note エッセイ集 · 2025–2026',
+            topL: '01',
+            topR: 'note',
+            features: [
+              ['01', 'どうやってわかりあうか？'],
+              ['02', '幸福・ことば・集合的予測符号化'],
+              ['03', '猫と私の記憶｜AttentionとFNN'],
+              ['04', '身体性｜アテンションエコノミー'],
+            ],
+            botL: '神原みちる',
+            botR: '2025–2026',
+          },
+        },
+        back: {
+          essay: {
+            headL: 'まえがき', headR: '00',
+            title: '書くことは、人生に錘をつけることです。',
+            pull: '今しか書けない視点をアーカイブしています。',
+            excerpt: '趣味として、勉強をしていて考えたこと、日常哲学、ときめきなどを note や Medium に書いています。AIで書き物が乱生成されるこれからの時代は、日記やパーソナルエッセイの価値が高まると思っています。',
+            url: 'https://note.com/chiruchiru_fwms', footL: '00', linkLabel: 'note をひらく ↗',
+            orb: 'rgba(201, 111, 74, .12)',
+          },
+        },
+      },
+      {
+        front: {
+          essay: {
+            headL: '01', headR: 'my備忘録',
+            title: 'どうやってわかりあうか？感情、構造、愛、対話、弱さ',
+            excerpt: 'あるひとは、あなたは、感情にあふれていてそれはとてもいいねって、とてもいいことだねと、花屋敷の仙人のように言った。そんな言葉をくれることはほんとうに救いだ。',
+            noteTag: '♪ 青葉市子 — 溶けてゆくような声',
+            url: 'https://note.com/chiruchiru_fwms/n/n009203ef23e0', footL: '1', linkLabel: 'noteで読む ↗',
+            orb: 'rgba(201, 111, 74, .12)',
+          },
+        },
+        back: {
+          essay: {
+            headL: '02', headR: '対話と思考',
+            title: '幸福、ことばと表現、アート、集合的予測符号化',
+            pull: '「他の人がどう思うのか、いろんな視点をもらうことで世界が広がる感覚が好きだ。」',
+            excerpt: '初めて、サイン本を買った。帯に書いてあった言葉がとても刺さって、考えさせられて、それから考えたことを友人に尋ねてみた。',
+            url: 'https://note.com/chiruchiru_fwms/n/n990b98f3b2be', footL: '2', linkLabel: 'noteで読む ↗',
+            orb: 'rgba(130, 155, 138, .15)',
+          },
+        },
+      },
+      {
+        front: {
+          essay: {
+            headL: '03', headR: '空想科学エッセイ',
+            title: '猫と私の記憶｜計算と記憶と関係｜TransformerのAttention機構とFNN層',
+            excerpt: '研究や学問を頑張ってやってる方に見られたら、学問を雑に扱っていると怒られるかな。このエッセイは空想です。',
+            noteTag: '♪ Love, Love, Love — Donny Hathaway',
+            url: 'https://note.com/chiruchiru_fwms/n/n45fc65458818', footL: '3', linkLabel: 'noteで読む ↗',
+            orb: 'rgba(110, 132, 153, .14)',
+          },
+        },
+        back: {
+          essay: {
+            headL: '04', headR: '思考論',
+            title: '身体性｜アテンションエコノミー時代の思考論',
+            excerpt: 'AIで書き物が乱生成されるこれからの時代は、日記やパーソナルエッセイの価値が高まると思っています。書くことは、人生に錘をつけることです。',
+            url: 'https://note.com/chiruchiru_fwms/n/n3bafa753acdf', footL: '4', linkLabel: 'noteで読む ↗',
+            orb: 'rgba(201, 111, 74, .12)',
+          },
+        },
+      },
+      {
+        front: {
+          essay: {
+            headL: '05', headR: '2025備忘録',
+            title: '二十歳の一年で何を考えたか／思考の備忘録',
+            excerpt: '今しか書けない視点をアーカイブ。勉強をしていて考えたこと、日常哲学、ときめきなどを言葉にして残した一年の記録。',
+            url: 'https://note.com/chiruchiru_fwms/n/ncbf9b3e6a300', footL: '5', linkLabel: 'noteで読む ↗',
+            orb: 'rgba(130, 155, 138, .15)',
+          },
+        },
+        back: {
+          essay: {
+            headL: 'おわりに', headR: '2025',
+            title: '頑張りたいのに頑張りきれなかった私へ｜2025備忘録',
+            excerpt: 'ほかにも Medium や note に日々の思考を記録しています。',
+            url: 'https://note.com/chiruchiru_fwms/n/n169b4c4f87ea', footL: '6', linkLabel: 'noteで読む ↗',
+            orb: 'rgba(110, 132, 153, .12)',
+          },
+        },
+      },
+    ],
+    endFace: {
+      essay: {
+        headL: 'note', headR: '2025–2026',
+        title: '思考・テクノロジー・心についてのエッセイ集',
+        excerpt: 'すべての記事は note のプロフィールページから読めます。',
+        url: 'https://note.com/chiruchiru_fwms', footL: '終', linkLabel: 'note をひらく ↗',
+        orb: 'rgba(201, 111, 74, .12)',
+      },
+    },
+  })
+}
+
+/* ---------- Media: LFDA ZINE 3D化 ---------- */
+if ($('#mz-book') && $('#mz-sources')) {
+  const imgs = $$<HTMLImageElement>('#mz-sources img').map((el) => ({ src: el.src, alt: el.alt }))
+  mount3DZine({
+    bookId: 'mz-book',
+    statusId: 'mz-status',
+    outId: 'mz-out',
+    prevId: 'mz-prev',
+    nextId: 'mz-next',
+    closeId: 'mz-close',
+    titleLabel: 'LFDA ZINE vol.01',
+    sheets: [
+      { front: { img: imgs[0] }, back: { img: imgs[1] } },
+      { front: { img: imgs[2] }, back: { img: imgs[3] } },
+      { front: { img: imgs[4] }, back: { img: imgs[5] } },
+      { front: { img: imgs[6] }, back: { img: imgs[7] } },
+    ],
+    endFace: {
+      essay: {
+        headL: 'COLOPHON', headR: 'LFDA ZINE vol.01',
+        title: 'Living Fully in Digital Age',
+        excerpt: '2026年の学園祭企画として制作した全8ページのZINE。PDF版からも全ページをご覧いただけます。',
+        url: '../pdf/lfda-zine-vol01.pdf', footL: 'END', linkLabel: 'PDFで開く ↗',
+      },
+    },
+  })
+}
